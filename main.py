@@ -44,8 +44,8 @@ for i, wln in enumerate((150, 118, 142, 96)):
     el(758, y-8, 16, 16, fill=(255, 243, 222, 200))
     line([(790, y), (790+wln, y)], (255, 243, 222, 165), 7)
 # chalk cup doodle on board
-arc(806, 330, 76, 44, 0, 180, (255, 243, 222, 220), 6)
-line([(806, 330), (882, 330)], (255, 243, 222, 220), 6)
+arc(806, 316, 76, 44, 0, 180, (255, 243, 222, 220), 6)
+line([(806, 316), (882, 316)], (255, 243, 222, 220), 6)
 # wall clock: just after six, far too early
 el(556, 84, 118, 118, fill=CREAM, outline=(140, 92, 58), width=8*S)
 for i in range(12):
@@ -62,10 +62,10 @@ for i in range(7):
     el(x-13, y+16, 26, 32, fill=(255, 214, 120), outline=(200, 150, 70), width=3*S)
     el(x-22, y+8, 44, 48, fill=(255, 214, 120, 60))
 # shelf with cups under menu
-rr(700, 404, 282, 16, 8, fill=(150, 96, 60))
+rr(700, 420, 282, 16, 8, fill=(150, 96, 60))
 for x, c in [(724, CORAL), (796, TEAL), (868, GOLD)]:
-    poly([(x, 404), (x+8, 362), (x+52, 362), (x+60, 404)], fill=c, outline=DARK, width=4*S)
-    arc(x+48, 368, 30, 28, -80, 80, DARK, 6)
+    poly([(x, 420), (x+8, 376), (x+52, 376), (x+60, 420)], fill=c, outline=DARK, width=4*S)
+    arc(x+48, 382, 30, 28, -80, 80, DARK, 6)
 
 # counter
 poly([(0, 796), (1024, 796), (1024, 1024), (0, 1024)], fill=(168, 108, 70))
@@ -98,7 +98,7 @@ poly([(OX-150, 430), (OX+150, 430), (OX, 592)], fill=CREAM)
 # belly + apron
 el(OX-150, 560, 300, 226, fill=(246, 228, 196))
 poly([(OX-138, 588), (OX+138, 588), (OX+164, 792), (OX-164, 792)], fill=TEAL, outline=(32, 104, 96), width=6*S)
-line([(OX-138, 588), (OX-96, 520)], TEAL, 20); line([(OX+138, 588), (OX+96, 520)], TEAL, 20)
+line([(OX-130, 592), (OX-84, 540)], TEAL, 18); line([(OX+130, 592), (OX+84, 540)], TEAL, 18)
 rr(OX-138, 588, 276, 30, 14, fill=(38, 122, 112))
 # apron pocket with a spoon + tiny heart stitch
 rr(OX-72, 682, 144, 92, 18, fill=(38, 122, 112), outline=(24, 88, 80), width=5*S)
@@ -125,9 +125,8 @@ for fx in (OX-108, OX+62):
 poly([(OX-196, 540), (OX-282, 660), (OX-196, 736), (OX-142, 620)], fill=BROWN, outline=DARK, width=6*S)
 for i in range(3):
     arc(OX-262+i*8, 620+i*34, 74, 44, 30, 170, (104, 68, 42), 6)
-rr(OX-300, 690, 92, 118, 14, fill=(255, 252, 246), outline=(196, 188, 175), width=4*S)
-for i in range(3):
-    line([(OX-300, 724+i*28), (OX-208, 724+i*28)], (150, 190, 200), 7)
+for dx, dy in [(0, 0), (30, 18), (56, 40)]:
+    el(OX-268+dx, 676+dy, 46, 30, fill=BROWN, outline=DARK, width=4*S)
 
 # ---- face: one eye half-shut, one wide and watching the mug ----
 # wide right eye, pupil down-right toward the pour
@@ -138,14 +137,17 @@ el(OX+74, 410, 15, 15, fill=(255, 255, 255))
 arc(OX+30, 360, 116, 70, 195, 335, DARK, 10)      # raised brow
 # half-shut left eye: heavy lid, lashes, sleepy pupil peeking
 el(OX-142, 372, 108, 124, fill=(255, 255, 255), outline=DARK, width=6*S)
-el(OX-106, 428, 52, 58, fill=(58, 36, 24))
-el(OX-92, 442, 20, 22, fill=(30, 20, 14))
-el(OX-100, 436, 11, 11, fill=(255, 255, 255))
-poly([(OX-148, 366), (OX-28, 366), (OX-28, 440), (OX-88, 462), (OX-148, 438)],
-     fill=(150, 104, 68), outline=DARK, width=5*S)
-arc(OX-146, 404, 116, 76, 15, 165, DARK, 9)       # lid line
+el(OX-112, 434, 48, 52, fill=(58, 36, 24))
+el(OX-98, 448, 19, 20, fill=(30, 20, 14))
+el(OX-106, 442, 10, 10, fill=(255, 255, 255))
+lid = [(OX-88+56*math.cos(math.pi+i/20*math.pi), 434+62*math.sin(math.pi+i/20*math.pi)) for i in range(21)]
+lid += [(OX-88+56*math.cos(i/20*math.pi), 428+18*math.sin(i/20*math.pi)) for i in range(21)]
+poly(lid, fill=(176, 130, 88), outline=DARK, width=5*S)
+arc(OX-130, 384, 84, 52, 15, 165, (150, 104, 68), 6)
+arc(OX-118, 404, 60, 40, 15, 165, (150, 104, 68), 5)
+arc(OX-146, 390, 116, 76, 15, 165, DARK, 9)       # lid line
 for dx in (-36, 0, 36):
-    line([(OX-88+dx, 466), (OX-88+dx-6, 486)], DARK, 6)
+    line([(OX-88+dx, 446), (OX-88+dx-6, 466)], DARK, 6)
 arc(OX-148, 338, 116, 64, 200, 330, DARK, 10)     # droopy brow
 # cheeks + tiny concentrating beak, tongue tip out
 el(OX-168, 478, 52, 32, fill=(244, 150, 130, 190))
@@ -170,8 +172,8 @@ poly([(MX-168, MY), (MX+168, MY), (MX+138, MY+196), (MX-138, MY+196)],
      fill=CORAL, outline=(190, 74, 54), width=7*S)
 poly([(MX-168, MY), (MX-96, MY), (MX-82, MY+196), (MX-138, MY+196)], fill=(240, 132, 108))
 # coffee surface
-el(MX-168, MY-46, 336, 92, fill=(122, 74, 44), outline=(190, 74, 54), width=7*S)
-el(MX-140, MY-34, 280, 68, fill=(146, 92, 54))
+el(MX-168, MY-62, 336, 124, fill=(122, 74, 44), outline=(190, 74, 54), width=7*S)
+el(MX-140, MY-48, 280, 96, fill=(146, 92, 54))
 # THE crooked heart: skewed, squashed, one lobe bigger, tilted
 heart = Image.new("RGBA", (W*S, W*S), (0, 0, 0, 0)); hd = ImageDraw.Draw(heart)
 pts = []
@@ -179,11 +181,11 @@ for i in range(72):
     t = i/72*2*math.pi
     x = 16*math.sin(t)**3
     y = 13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t)
-    if x < 0: x *= 1.45            # left lobe ballooned
-    else: x *= 0.72; y -= 2.5      # right lobe shy and drooping
-    pts.append(((MX+6+(x+0.38*y)*6.4)*S, (MY-2-y*6.4*0.34)*S))
+    if x < 0: x *= 1.32            # left lobe ballooned
+    else: x *= 0.8; y -= 2.0      # right lobe shy and drooping
+    pts.append(((MX+2+(x+0.2*y)*6.2)*S, (MY-4-y*6.2*0.52)*S))
 hd.polygon(pts, fill=(255, 240, 214, 255))
-heart = heart.rotate(-13, resample=Image.BICUBIC, center=(MX*S, MY*S))
+heart = heart.rotate(-10, resample=Image.BICUBIC, center=(MX*S, MY*S))
 img.paste(heart, (0, 0), heart); d = ImageDraw.Draw(img, "RGBA")
 # milk dots + a splash escaping the rim
 for x, y, r in [(MX-118, MY-16, 9), (MX+122, MY+8, 7), (MX+96, MY-26, 6), (MX-88, MY+18, 6)]:
@@ -206,21 +208,21 @@ pd.polygon([(x*S, y*S) for x, y in [(596, 428), (640, 428), (632, 566), (620, 56
 pd.ellipse(b(596, 404, 128, 48), fill=(255, 250, 240), outline=(110, 122, 132), width=6*S)
 pd.polygon([(x*S, y*S) for x, y in [(700, 420), (772, 452), (716, 486)]], fill=(196, 206, 214), outline=(110, 122, 132), width=6*S)
 pd.arc(b(560, 446, 62, 92), 90, 270, fill=(110, 122, 132), width=13*S)
-pitch = pitch.rotate(24, resample=Image.BICUBIC, center=(660*S, 500*S))
+pitch = pitch.rotate(36, resample=Image.BICUBIC, center=(660*S, 500*S))
 img.paste(pitch, (0, 0), pitch); d = ImageDraw.Draw(img, "RGBA")
 # wingtip feathers gripping the pitcher handle
 for dx, dy in [(0, 0), (26, 14), (48, 32)]:
     el(596+dx, 512+dy, 44, 30, fill=BROWN, outline=DARK, width=4*S)
 # the milk stream: a wobbly ribbon from spout to heart
-stream = [(748-14*math.sin(t/46), 540+t) for t in range(0, 138, 6)]
+stream = [((1-u)**2*716+2*(1-u)*u*768+u*u*744, (1-u)**2*410+2*(1-u)*u*536+u*u*662) for u in [i/24 for i in range(25)]]
 line(stream, (255, 250, 240), 15)
 line(stream, (255, 255, 255), 7)
-for x, y, r in [(724, 600, 7), (762, 648, 6), (736, 668, 8)]:
+for x, y, r in [(764, 556, 6), (758, 612, 7), (738, 668, 8)]:
     el(x-r, y-r, r*2, r*2, fill=(255, 250, 240))
 
 # croissant on a plate, front left + scattered beans
-el(64, 856, 252, 52, fill=(255, 252, 246), outline=(196, 188, 175), width=5*S)
-for cx, cy, w_, h_ in [(118, 826, 66, 52), (168, 812, 78, 64), (224, 826, 66, 52)]:
+el(64, 842, 252, 52, fill=(255, 252, 246), outline=(196, 188, 175), width=5*S)
+for cx, cy, w_, h_ in [(122, 836, 68, 54), (176, 824, 82, 66), (232, 836, 68, 54)]:
     el(cx-w_/2, cy-h_/2, w_, h_, fill=(222, 156, 84), outline=(170, 108, 48), width=5*S)
     arc(cx-w_/2+8, cy-h_/2+6, w_-16, h_-14, 200, 330, (246, 196, 124), 7)
 random.seed(9)
